@@ -515,6 +515,28 @@ body {
   transition: all 0.4s;
   animation: islandFloat 8s ease-in-out infinite;
   display: inline-block;
+  cursor: pointer;
+}
+
+.project-island::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, var(--cyber-green), var(--cyber-red), var(--cyber-green));
+  background-size: 200% 200%;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .project-island:nth-child(2) {
@@ -526,14 +548,21 @@ body {
 }
 
 .project-island:hover {
-  transform: scale(1.05);
+  transform: scale(1.05) translateY(-10px);
   border-color: var(--cyber-red);
   box-shadow: 0 0 50px rgba(255, 0, 64, 0.6), inset 0 0 30px rgba(255, 0, 64, 0.2);
+  animation-play-state: paused;
+}
+
+.project-island:hover::before {
+  opacity: 1;
 }
 
 @keyframes islandFloat {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(1deg); }
   50% { transform: translateY(-30px) rotate(2deg); }
+  75% { transform: translateY(-20px) rotate(1deg); }
 }
 
 .project-title {
