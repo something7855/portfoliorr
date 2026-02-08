@@ -93,7 +93,9 @@ const AppContent = () => {
         }}
       />
       <div className={`edge-ripple ${edgeActive ? 'active' : ''}`} />
-      <div className="cyber-eye" />
+      
+      {/* Cyber Eye that watches */}
+      <CyberEye />
 
       {/* Floating particles that follow mouse */}
       <div 
