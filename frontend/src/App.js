@@ -14,8 +14,43 @@ const AppContent = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [edgeActive, setEdgeActive] = useState(false);
   const [showBackMessage, setShowBackMessage] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Reverse scroll effect
+  useEffect(() => {
+    const handleWheel = (e) => {
+      e.preventDefault();
+      // Reverse the scroll direction
+      window.scrollBy({
+        top: -e.deltaY,
+        behavior: 'auto'
+      });
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => {
+      window.removeEventListener('wheel', handleWheel);
+    };
+  }, []);
+
+  // Track mouse position for parallax effects
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setMousePosition({
+        x: (e.clientX / window.innerWidth) * 100,
+        y: (e.clientY / window.innerHeight) * 100
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
 
   useEffect(() => {
     const handleLeftClick = (e) => {
