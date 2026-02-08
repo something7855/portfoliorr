@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-ro
 import './styles/cyberpunk.css';
 import CustomCursor from './components/CustomCursor';
 import CyberMenu from './components/CyberMenu';
+import CyberEye from './components/CyberEye';
 import HomePage from './pages/HomePage';
 import ExplorePage from './pages/ExplorePage';
 import SkillsPage from './pages/SkillsPage';
