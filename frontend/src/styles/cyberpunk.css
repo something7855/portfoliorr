@@ -338,6 +338,16 @@ body {
   box-shadow: 0 0 30px var(--cyber-green-glow);
   position: relative;
   overflow: hidden;
+  animation: buttonPulse 3s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    box-shadow: 0 0 30px var(--cyber-green-glow);
+  }
+  50% {
+    box-shadow: 0 0 50px var(--cyber-green-glow), 0 0 70px var(--cyber-green-glow);
+  }
 }
 
 .cyber-enter-btn::before {
@@ -352,9 +362,27 @@ body {
   z-index: -1;
 }
 
+.cyber-enter-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: rotate(45deg);
+  animation: shineEffect 3s infinite;
+}
+
+@keyframes shineEffect {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
 .cyber-enter-btn:hover {
   color: var(--cyber-black);
-  box-shadow: 0 0 50px var(--cyber-red-glow);
+  box-shadow: 0 0 50px var(--cyber-red-glow), 0 0 70px var(--cyber-red-glow);
+  transform: translateY(-5px) scale(1.05);
 }
 
 .cyber-enter-btn:hover::before {
