@@ -104,6 +104,8 @@ body {
   opacity: 0.1;
   z-index: 1;
   animation: gridPulse 3s ease-in-out infinite;
+  transition: transform 0.1s ease-out;
+  will-change: transform;
 }
 
 @keyframes gridPulse {
@@ -123,11 +125,57 @@ body {
   z-index: 2;
   pointer-events: none;
   animation: veinPulse 4s ease-in-out infinite;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
 }
 
 @keyframes veinPulse {
   0%, 100% { opacity: 0.6; }
   50% { opacity: 0.9; }
+}
+
+/* Mouse Glow Effect */
+.mouse-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 65, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease-out;
+  animation: glowPulse 3s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid var(--cyber-green);
+  color: var(--cyber-green);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 9000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+  animation: indicatorBlink 2s ease-in-out infinite;
+}
+
+@keyframes indicatorBlink {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
 }
 
 /* Edge Ripple Effect */
