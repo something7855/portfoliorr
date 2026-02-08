@@ -1,53 +1,83 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import './styles/cyberpunk.css';
+import CustomCursor from './components/CustomCursor';
+import CyberMenu from './components/CyberMenu';
+import HomePage from './pages/HomePage';
+import ExplorePage from './pages/ExplorePage';
+import SkillsPage from './pages/SkillsPage';
+import ProjectsPage from './pages/ProjectsPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+const AppContent = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [edgeActive, setEdgeActive] = useState(false);
+  const [showBackMessage, setShowBackMessage] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
-    helloWorldApi();
-  }, []);
+    const handleLeftClick = (e) => {
+      e.preventDefault();
+      setMenuOpen(true);
+    };
+
+    const handleRightClick = (e) => {
+      e.preventDefault();
+      if (location.pathname !== '/') {
+        navigate(-1);
+        setShowBackMessage(true);
+        setTimeout(() => setShowBackMessage(false), 2000);
+      }
+    };
+
+    document.addEventListener('click', handleLeftClick);
+    document.addEventListener('contextmenu', handleRightClick);
+
+    return () => {
+      document.removeEventListener('click', handleLeftClick);
+      document.removeEventListener('contextmenu', handleRightClick);
+    };
+  }, [navigate, location]);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div style={{ minHeight: '100vh', position: 'relative' }}>
+      {/* Background Effects */}
+      <div className="cyber-grid" />
+      <div className="red-veins" />
+      <div className={`edge-ripple ${edgeActive ? 'active' : ''}`} />
+      <div className="cyber-eye" />
+
+      {/* Custom Cursor */}
+      <CustomCursor onEdgeDetect={setEdgeActive} />
+
+      {/* Back Message */}
+      <div className={`back-message ${showBackMessage ? 'show' : ''}`}>
+        ← Returning to Safe Zone
+      </div>
+
+      {/* Menu */}
+      <CyberMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+
+      {/* Routes */}
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/skills" element={<SkillsPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+      </Routes>
     </div>
   );
 };
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 
