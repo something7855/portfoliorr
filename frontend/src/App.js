@@ -78,11 +78,30 @@ const AppContent = () => {
 
   return (
     <div style={{ minHeight: '100vh', position: 'relative' }}>
-      {/* Background Effects */}
-      <div className="cyber-grid" />
-      <div className="red-veins" />
+      {/* Background Effects with Parallax */}
+      <div 
+        className="cyber-grid" 
+        style={{
+          transform: `translate(${mousePosition.x * 0.02}px, ${mousePosition.y * 0.02}px)`
+        }}
+      />
+      <div 
+        className="red-veins"
+        style={{
+          transform: `translate(${mousePosition.x * -0.03}px, ${mousePosition.y * -0.03}px)`
+        }}
+      />
       <div className={`edge-ripple ${edgeActive ? 'active' : ''}`} />
       <div className="cyber-eye" />
+
+      {/* Floating particles that follow mouse */}
+      <div 
+        className="mouse-glow"
+        style={{
+          left: `${mousePosition.x}%`,
+          top: `${mousePosition.y}%`,
+        }}
+      />
 
       {/* Custom Cursor */}
       <CustomCursor onEdgeDetect={setEdgeActive} />
@@ -90,6 +109,11 @@ const AppContent = () => {
       {/* Back Message */}
       <div className={`back-message ${showBackMessage ? 'show' : ''}`}>
         ← Returning to Safe Zone
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="scroll-indicator">
+        Scroll reversed: ↓ goes ↑
       </div>
 
       {/* Menu */}
